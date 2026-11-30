@@ -1,47 +1,7 @@
-name: hub-top heartbeat (vectorlarp, 15 localized repo servers)
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '*/5 * * * *'
-
-concurrency:
-  group: hub-top-heartbeat
-  cancel-in-progress: true
-
+name: hub-top heartbeat (PAUSED)
+on: workflow_dispatch
 jobs:
-  advertise:
+  noop:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Advertise 15 localized servers
-        run: |
-          set -uo pipefail
-          HOSTS=(
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0001"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0002"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0003"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0004"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0005"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0006"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0007"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0008"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0009"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0010"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0011"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0012"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0013"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0014"
-            "ss14s://github.com/vectorlarp/hub-p1/raw/main/h0015"
-          )
-          for round in $(seq 1 8); do
-            printf '%s round %s\n' "$(date -u +%FT%TZ)" "$round"
-            for addr in "${HOSTS[@]}"; do
-              code=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' \
-                -X POST https://hub.spacestation14.com/api/servers/advertise \
-                -H 'Content-Type: application/json' \
-                --data "{\"address\":\"${addr}\"}")
-              printf '%s %s -> %s\n' "$(date -u +%FT%TZ)" "$addr" "$code"
-            done
-            sleep 60
-          done
+      - run: echo paused
