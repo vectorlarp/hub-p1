@@ -1,4 +1,4 @@
-name: hub-top heartbeat (vectorlarp, 15 servers)
+name: hub-top heartbeat (vectorlarp, 15 gist servers)
 
 on:
   workflow_dispatch:
@@ -14,25 +14,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Advertise 15 test servers
+      - name: Advertise 15 localized servers
         run: |
           set -uo pipefail
           HOSTS=(
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0001"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0002"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0003"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0004"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0005"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0006"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0007"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0008"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0009"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0010"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0011"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0012"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0013"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0014"
-            "ss14s://raw.githubusercontent.com/vectorlarp/hub-p1/main/g0015"
+            "ss14s://gist.githubusercontent.com/vectorlarp/408113da1f546f4a7c1c5e41ac7983dc/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/c46d670e905788ab0854bdda7c7350cd/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/9df490a9c104ae5559ad14f3f80dd5a6/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/448f4a5b88d6ff4a3cf3a53e08cefc40/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/d4270e0c6b162ba8015e18451fc64563/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/f8554e7753ca201c6cea256db454213e/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/55692bda163c9f5cce52fcdc784ad701/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/65607d828cb22580eb56bc0618cf0e13/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/a1f55854708b986f7e0c132892d505b3/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/e8cc6e2f14964c91aef58c1c66898156/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/a0e770d4f70caf89af6a0d67b1d3c159/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/243acdb0102ec782e728f780398004f5/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/f77af9aa27166682516862f5dca08c3e/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/bd509d277d04c0d365543551a9492f52/raw"
+            "ss14s://gist.githubusercontent.com/vectorlarp/e0d2adf5c127ed2a13e212d94693c173/raw"
           )
           for round in $(seq 1 8); do
             printf '%s round %s\n' "$(date -u +%FT%TZ)" "$round"
